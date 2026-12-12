@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHOP EASE.IN - Take 7 Hero Photo + Awaaz</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;overflow-x:hidden}
+a{color:#FFD700;text-decoration:none}
+#movie{position:fixed;inset:0;z-index:9999;background:#000;overflow:hidden}
+#movie.hide{opacity:0;pointer-events:none;transition:.8s}
+.bar-top,.bar-bottom{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:20}
+.bar-top{top:0}.bar-bottom{bottom:0}
+#movieContent{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.movie-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;transition:opacity .8s}
+.movie-slide.active{opacity:1}
+.movie-slide h1{font-size:52px;color:#FFD700;letter-spacing:8px;text-shadow:0 0 30px #ff8c00}
+.movie-slide p{color:#aaa;letter-spacing:4px;margin-top:12px}
+#countNum{font-size:120px;font-weight:900;border:4px solid #FFD700;width:180px;height:180px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px #ff8c00;animation:pop .9s infinite}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+/* TAKE 7 - HERO TASVEER HAMESHA DIKHEGI */
+#stage{position:relative;width:min(92vw, 520px);aspect-ratio:4/5;overflow:hidden;border-radius:12px;border:3px solid #FFD700;box-shadow:0 0 80px #ff8c00;background:#222}
+#movieHero{width:100%;height:100%;object-fit:cover;object-position:center top;display:block !important;opacity:1 !important;filter:none !important;visibility:visible !important}
+#movieHero.entry{animation:heroWalk 1s infinite}
+#movieHero.speaking{animation:heroWalk 1s infinite, heroTalk .4s infinite}
+@keyframes heroWalk{0%,100%{transform:scale(1) translateY(0)}25%{transform:scale(1.02) translateY(-8px)}50%{transform:scale(1) translateY(0)}75%{transform:scale(1.02) translateY(-8px)}}
+@keyframes heroTalk{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+#heroMissing{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:#300;padding:20px;z-index:6}
+#heroMissing.show{display:flex}
+#heroMissing h2{color:#FFD700;font-size:22px;line-height:1.5}
+.smoke{position:absolute;width:200px;height:200px;background:radial-gradient(circle,rgba(255,255,255,.6),transparent 70%);border-radius:50%;filter:blur(30px);opacity:0;z-index:5;pointer-events:none}
+.smoke.go{animation:smokeUp 2s infinite}
+@keyframes smokeUp{0%{opacity:0;transform:translateY(100px) scale(.5)}30%{opacity:.7}100%{opacity:0;transform:translateY(-220px) translateX(60px) scale(1.8)}}
+#dialogueBox{position:absolute;bottom:11vh;left:50%;transform:translateX(-50%);width:min(92vw, 560px);z-index:30;text-align:center;opacity:0;transition:opacity .5s}
+#dialogueBox.show{opacity:1}
+#dialogueBubble{background:rgba(0,0,0,.88);border:2px solid #FFD700;border-radius:16px;padding:14px 18px;box-shadow:0 0 30px #ff8c00}
+#dialogueBubble b{color:#FFD700;font-size:15px}
+#dialogueText{font-size:19px;font-weight:900;color:#fff;margin-top:6px;line-height:1.4;min-height:28px}
+#dialogueText span{color:#FFD700}
+#speakBtn{margin-top:10px;background:#FFD700;color:#000;border:none;padding:14px 28px;border-radius:30px;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 0 20px #ff8c00;animation:btnPulse 1s infinite}
+@keyframes btnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#movieTitle{position:absolute;bottom:10vh;left:0;right:0;text-align:center;opacity:0;transition:opacity 1s;z-index:10}
+#movieTitle.show{opacity:1}
+#movieTitle h1{font-size:42px;color:#FFD700;text-shadow:0 0 20px #ff8c00}
+#movieTitle p{color:#fff;letter-spacing:6px}
+#skipMovie{position:absolute;top:11vh;right:15px;z-index:40;background:rgba(255,255,255,.15);color:#fff;border:1px solid #fff;padding:8px 16px;border-radius:20px;cursor:pointer}
+#soundMovie{position:absolute;top:11vh;left:15px;z-index:40;background:#FFD700;color:#000;border:none;padding:12px 18px;border-radius:20px;cursor:pointer;font-weight:900;font-size:16px;box-shadow:0 0 20px #ff8c00}
+.topbar{background:#FFD700;color:#000;text-align:center;padding:8px;font-weight:bold;font-size:14px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#0a0a0a;position:sticky;top:0;z-index:100;border-bottom:1px solid #333}
+.logo{font-size:24px;font-weight:900;color:#FFD700}.logo span{color:#fff}
+nav .links a{margin:0 12px;color:#fff;font-weight:bold;font-size:15px}
+.cart-btn{background:#FFD700;color:#000;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
+.hero{height:95vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;overflow:hidden;background:url('hero.jpg') center top/cover no-repeat #222}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000 2%,transparent 40%)}
+.hero-content{position:relative;z-index:2;padding-bottom:28px;width:100%;background:linear-gradient(to top,rgba(0,0,0,.9),transparent)}
+.hero h1{font-size:54px;color:#FFD700;letter-spacing:2px;text-shadow:0 0 25px #ff8c00}
+.hero h1 span{font-size:18px;display:block;color:#fff;letter-spacing:6px;margin-top:5px}
+.hero p{margin:10px 0;color:#fff;font-size:16px;font-weight:bold}
+.hero-btns{margin-top:15px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-gold{background:#FFD700;color:#000;padding:14px 30px;border:none;border-radius:30px;font-weight:900;font-size:16px;cursor:pointer}
+.btn-white{background:#fff;color:#000;padding:14px 30px;border:none;border-radius:30px;font-weight:900;font-size:16px;cursor:pointer}
+.section{padding:40px 20px;max-width:1100px;margin:auto}
+.section h2{color:#FFD700;font-size:28px;margin-bottom:5px}
+.section p.sub{color:#aaa;margin-bottom:20px}
+.cats{display:flex;gap:12px;flex-wrap:wrap}
+.cat{background:#1a1a1a;border:1px solid #333;padding:12px 20px;border-radius:25px;cursor:pointer;font-weight:bold}
+.cat.active,.cat:hover{background:#FFD700;color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#151515;border:1px solid #2a2a2a;border-radius:16px;overflow:hidden}
+.card img{width:100%;height:200px;object-fit:cover}
+.card-body{padding:14px}.card-body h3{font-size:17px}
+.stars{color:#FFD700;font-size:13px}
+.price{margin:8px 0;font-size:18px;font-weight:900;color:#FFD700}.price s{color:#888;font-size:14px}
+.add{width:100%;background:#FFD700;border:none;padding:11px;border-radius:10px;font-weight:900;cursor:pointer}
+.offer{margin:20px auto;max-width:1100px;background:linear-gradient(90deg,#FFD700,#ff8c00);color:#000;border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.offer h3{font-size:22px}.offer button{background:#000;color:#FFD700;border:none;padding:12px 22px;border-radius:25px;font-weight:bold;cursor:pointer}
+footer{background:#0a0a0a;padding:30px 20px;text-align:center;color:#aaa;border-top:1px solid #222}
+footer h3{color:#FFD700;font-size:22px;margin-bottom:8px}
+#cartDrawer{position:fixed;right:-100%;top:0;width:340px;max-width:90%;height:100%;background:#111;z-index:200;padding:20px;transition:.3s;border-left:2px solid #FFD700;overflow-y:auto}
+#cartDrawer.open{right:0}
+.cart-item{display:flex;gap:10px;background:#1c1c1c;padding:10px;border-radius:10px;margin:10px 0;align-items:center}
+.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.close{float:right;background:#fff;border:none;padding:6px 12px;border-radius:10px;cursor:pointer;font-weight:bold}
+.checkout{width:100%;background:#FFD700;border:none;padding:13px;border-radius:12px;font-weight:900;margin-top:15px;cursor:pointer}
+@media(max-width:600px){.hero h1{font-size:36px}.hero{height:85vh}nav .links{display:none}.movie-slide h1{font-size:32px}#movieTitle h1{font-size:28px}#dialogueText{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="movie">
+  <div class="bar-top"></div><div class="bar-bottom"></div>
+  <button id="soundMovie" onclick="enableSound()">🔊 SOUND ON - AWAAZ CHALU KARO</button>
+  <button id="skipMovie" onclick="endMovie()">Skip Movie →</button>
+  <div id="movieContent">
+    <div class="movie-slide active" id="slide1"><p>KARANDEEP PRESENTS</p><h1>SHOP EASE.IN</h1><p>TAKE 7 - HERO PHOTO + AWAAZ</p></div>
+    <div class="movie-slide" id="slide2"><div id="countNum">3</div><p>GET READY - HERO DIKHEGA + BOLEGA!</p></div>
+    <div class="movie-slide" id="slide3">
+      <div id="stage">
+        <img id="movieHero" src="hero.jpg" onerror="document.getElementById('heroMissing').classList.add('show')">
+        <div id="heroMissing"><h2>⚠️ HERO.JPG NAHI MILI!<br><span style="color:#fff;font-size:15px">Hero wali photo ko is folder me daalo aur naam rakho - hero.jpg</span></h2></div>
+        <div class="smoke" id="sm1" style="left:20%;bottom:0"></div>
+        <div class="smoke" id="sm2" style="left:55%;bottom:10px"></div>
+        <div class="smoke" id="sm3" style="left:35%;bottom:0"></div>
+      </div>
+      <div id="dialogueBox"><div id="dialogueBubble"><b>🎙️ HERO BOL RAHA HAI... SUNO!</b><div id="dialogueText"></div><button id="speakBtn" onclick="speakDialogue(true)">🔊 HERO KI AWAAZ SUNO</button></div></div>
+      <div id="movieTitle"><h1>👑 SHOP EASE.IN</h1><p>SHOP BIG - LIVE BETTER</p><button onclick="endMovie()" style="margin-top:12px;background:#FFD700;border:none;padding:12px 28px;border-radius:30px;font-weight:900;cursor:pointer">ENTER WEBSITE 🔥</button></div>
+    </div>
+  </div>
+</div>
+<div class="topbar">🔥 BIG SALE - 50% OFF | FREE DELIVERY ON 999+ | SHOP EASE.IN 🔥</div>
+<nav><div class="logo">👑 SHOP <span>EASE.IN</span></div><div class="links"><a href="#">Home</a><a href="#shop">Shop</a><a href="#shop">Sneakers</a><a href="#shop">Watches</a><a href="#shop">Headphones</a></div><button class="cart-btn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button></nav>
+<div class="hero"><div class="hero-content"><h1>SHOP EASE.IN <span>SHOP BIG - LIVE BETTER</span></h1><p>🔥 Hero Entry | Premium Products | Best Price in India 🔥</p><div class="hero-btns"><button class="btn-gold" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🛒 SHOP NOW</button><button class="btn-white" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">🔥 TODAY'S DEALS</button></div></div></div>
+<div class="section"><h2>Shop By Category</h2><p class="sub">Sab kuch ek jagah - King wali shopping</p><div class="cats"><div class="cat active" onclick="filterCat('all',this)">All</div><div class="cat" onclick="filterCat('shoes',this)">👟 Shoes</div><div class="cat" onclick="filterCat('audio',this)">🎧 Headphones</div><div class="cat" onclick="filterCat('watch',this)">⌚ Watches</div><div class="cat" onclick="filterCat('bag',this)">🎒 Bags</div></div></div>
+<div class="section" id="shop"><h2>🔥 Premium Products</h2><p class="sub">Best Sellers - Limited Stock</p><div class="grid" id="productGrid"></div></div>
+<div class="offer"><div><h3>👑 FIRST ORDER? 10% EXTRA OFF</h3><p>Code: KING10 use karo checkout pe</p></div><button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Claim Offer →</button></div>
+<footer><h3>SHOP EASE.IN</h3><p>Shop Big, Live Better | Made by Karandeep</p><p>© 2026 ShopEase - All Rights Reserved</p></footer>
+<div id="cartDrawer"><button class="close" onclick="closeCart()">X</button><h2 style="color:#FFD700">Your Cart</h2><div id="cartItems"><p style="color:#aaa;margin-top:15px">Cart khali hai bhai!</p></div><h3 style="margin-top:15px">Total: ₹<span id="cartTotal">0</span></h3><button class="checkout" onclick="checkout()">✅ Checkout on WhatsApp</button></div>
+<audio id="heroAudio" preload="auto"><source src="hero-entry.mp3" type="audio/mpeg"></audio>
+<audio id="heroVoice" preload="auto"><source src="hero-voice.mp3" type="audio/mpeg"></audio>
+<script>
+const HERO_DIALOGUE = "Shop Ease dot in! Main aa gaya! Ab shopping hogi King wali!";
+const HERO_DIALOGUE_TEXT = 'SHOP EASE.IN... <span>Main aa gaya!</span> Ab shopping hogi King wali! 🔥';
+let soundOn=false;let dialogueSpoken=false;
+function showSlide(n){document.querySelectorAll('.movie-slide').forEach(s=>s.classList.remove('active'));document.getElementById('slide'+n).classList.add('active');}
+function playBoom(){let aud=document.getElementById('heroAudio');aud.volume=1;aud.play().catch(()=>{});}
+function enableSound(){soundOn=true;document.getElementById('soundMovie').innerText="🔊 SOUND ON ✅ - AB AWAAZ AAYEGI";playBoom();alert("✅ Sound Chalu! Ab Hero ki awaaz aayegi!");}
+function typeDialogue(){let el=document.getElementById('dialogueText');el.innerHTML="";let temp=document.createElement('div');temp.innerHTML=HERO_DIALOGUE_TEXT;let text=temp.textContent;let i=0;let timer=setInterval(()=>{if(i<=text.length){el.innerHTML=text.substring(0,i)+"<span>|</span>";i++;}else{clearInterval(timer);el.innerHTML=HERO_DIALOGUE_TEXT;}},45);}
+function speakDialogue(manual){typeDialogue();let hero=document.getElementById('movieHero');hero.classList.add('speaking');setTimeout(()=>{hero.classList.remove('speaking')},4000);let voiceFile=document.getElementById('heroVoice');voiceFile.volume=1;voiceFile.play().then(()=>{document.getElementById('speakBtn').innerText="🔊 HERO BOL RAHA HAI...";}).catch(()=>{if('speechSynthesis' in window){window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(HERO_DIALOGUE);u.lang='hi-IN';u.rate=0.85;u.pitch=0.6;u.volume=1;let voices=window.speechSynthesis.getVoices();let hindiMale=voices.find(v=>v.lang==='hi-IN' && v.name.toLowerCase().includes('male'))||voices.find(v=>v.lang.includes('hi'))||voices.find(v=>v.lang.includes('en-IN'))||voices[0];if(hindiMale) u.voice=hindiMale;u.onstart=()=>{document.getElementById('speakBtn').innerText="🔊 HERO BOL RAHA HAI...";};u.onend=()=>{document.getElementById('speakBtn').innerText="🔊 HERO KI AWAAZ SUNO";};window.speechSynthesis.speak(u);}else{alert("Chrome me kholo bhai!");}});if(manual){dialogueSpoken=true;}setTimeout(()=>{document.getElementById('speakBtn').innerText="🔊 HERO KI AWAAZ SUNO"},4000);}
+function endMovie(){if('speechSynthesis' in window) window.speechSynthesis.cancel();document.getElementById('movie').classList.add('hide');setTimeout(()=>{document.getElementById('movie').style.display='none'},800);}
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=()=>{window.speechSynthesis.getVoices();};}
+setTimeout(()=>{showSlide(2);let c=3;let timer=setInterval(()=>{c--;if(c>0){document.getElementById('countNum').innerText=c;playBoom();}else{clearInterval(timer);showSlide(3);setTimeout(()=>{document.getElementById('movieHero').classList.add('entry');document.getElementById('sm1').classList.add('go');document.getElementById('sm2').classList.add('go');document.getElementById('sm3').classList.add('go');playBoom();setTimeout(()=>{document.getElementById('dialogueBox').classList.add('show');document.getElementById('movieTitle').classList.add('show');if(soundOn && !dialogueSpoken){speakDialogue(false);dialogueSpoken=true;}},1000);},200);}},1000);},2500);
+setTimeout(endMovie,16000);
+const products=[
+{id:1,name:"Premium Sneakers",cat:"shoes",price:1499,old:2999,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",rating:"⭐⭐⭐⭐⭐"},
+{id:2,name:"Wireless Headphones",cat:"audio",price:999,old:1999,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",rating:"⭐⭐⭐⭐⭐"},
+{id:3,name:"Luxury Watch",cat:"watch",price:1299,old:2499,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",rating:"⭐⭐⭐⭐"},
+{id:4,name:"Premium Backpack",cat:"bag",price:899,old:1799,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600",rating:"⭐⭐⭐⭐⭐"},
+{id:5,name:"Running Shoes Pro",cat:"shoes",price:1799,old:3499,img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600",rating:"⭐⭐⭐⭐⭐"},
+{id:6,name:"Smart Watch",cat:"watch",price:1999,old:3999,img:"https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600",rating:"⭐⭐⭐⭐"},
+{id:7,name:"Bass Earbuds",cat:"audio",price:799,old:1599,img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600",rating:"⭐⭐⭐⭐"},
+{id:8,name:"Stylish Sunglasses",cat:"bag",price:599,old:1199,img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600",rating:"⭐⭐⭐⭐⭐"},
+];
+let cart=[];let currentCat='all';
+function render(){let list=products.filter(p=>currentCat==='all'||p.cat===currentCat);document.getElementById('productGrid').innerHTML=list.map(p=>`<div class="card"><img src="${p.img}"><div class="card-body"><h3>${p.name}</h3><div class="stars">${p.rating} (1.2k)</div><div class="price">₹${p.price} <s>₹${p.old}</s></div><button class="add" onclick="addToCart(${p.id})">Add To Cart 🛒</button></div></div>`).join('');}
+function filterCat(c,el){currentCat=c;document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));el.classList.add('active');render();}
+function addToCart(id){let p=products.find(x=>x.id===id);cart.push(p);updateCart();alert(p.name+" Cart me add ho gaya! 👑");}
+function updateCart(){document.getElementById('cartCount').innerText=cart.length;let total=cart.reduce((s,p)=>s+p.price,0);document.getElementById('cartTotal').innerText=total;document.getElementById('cartItems').innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-item"><img src="${p.img}"><div><b>${p.name}</b><br>₹${p.price}</div><button onclick="removeItem(${i})" style="margin-left:auto;background:red;color:#fff;border:none;padding:5px 8px;border-radius:8px;cursor:pointer">X</button></div>`).join(''):'<p style="color:#aaa;margin-top:15px">Cart khali hai bhai!</p>';}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');}
+function checkout(){if(!cart.length){alert("Pehle kuch add kar bhai!");return;}let msg="Hello ShopEase! Mujhe ye order karna hai:%0A"+cart.map(p=>"- "+p.name+" ₹"+p.price).join("%0A")+"%0A Total: ₹"+document.getElementById('cartTotal').innerText;window.open("https://wa.me/919000000000?text="+msg,"_blank");}
+render();
+</script>
+</body>
+</html>
