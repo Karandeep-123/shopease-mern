@@ -1,23 +1,24 @@
-# ShopEase
+# ShopEase — Smart Online Store
 
-ShopEase is an e-commerce web application developed as part of B.Sc. (IT) Semester 5 coursework.
+ShopEase is a responsive front-end e-commerce web storefront built with HTML, CSS, and JavaScript. It showcases a catalog of 44 products across multiple categories with interactive category filtering, a product preview modal, a cart counter, and an interactive color-variant switcher on the Luxury Watch card.
 
-## Features
-- Product listing and structured layout
-- Interactive shopping cart counter
-- Clean and user-friendly interface
+## Live Demo
+- **Live Website:** https://karandeep-123.github.io/shopease-mern/
+- **Repository:** https://github.com/Karandeep-123/shopease-mern
+
+## Key Features
+- **44 Curated Products:** Organized across **Cars**, **Shoes**, **Watches**, **Audio**, **Bags & More**, and **Electronics**.
+- **Category Filtering:** Filter products dynamically with live product count updates.
+- **Interactive Color Switcher:** Switch between `Red`, `Blue`, `Black`, and `Silver` options on the **Luxury Watch** card to update the displayed vehicle preview.
+- **Product Preview Modal:** Click any product card to view product details, pricing, and quick add-to-cart action.
+- **Cart Counter:** Increment cart count directly from cards or inside the product modal.
 
 ## Tech Stack
-- Frontend: HTML, CSS, JavaScript
-- Backend / Database: Add your backend/database details here (e.g., Node.js, Express, MongoDB)
-
-## How to Run Locally
-1. Clone or download this repository.
-2. Open the project folder in your code editor (such as VS Code).
-3. Run the application or open `index.html` in a web browser.
+- **HTML5** (Semantic structure and modal layout)
+- **CSS3** (Responsive CSS Grid, sticky navigation, dark UI theme)
+- **JavaScript (ES6)** (State rendering, category filtering, modal controls, cart counter)
 
 ## Future Improvements
-- Add user authentication and order history
-- Improve responsive design and product filtering
-- Integrate payment gateway and backend APIs
-
+- Connect backend APIs and a persistent database for dynamic inventory and orders.
+- Add cart item list, quantity controls, and checkout flow.
+- Implement search, sorting, and user authentication.
