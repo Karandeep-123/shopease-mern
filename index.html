@@ -3,278 +3,548 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopEase — Smart Online Store</title>
+  <title>Khalsa College Amritsar - Student Result &amp; Datesheet Portal</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-    body { background: #0d0d0d; color: #fff; }
-    nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 15px 24px; background: #141414; border-bottom: 1px solid #262626;
-      position: sticky; top: 0; z-index: 20;
+    * {
+      box-sizing: border-box;
     }
-    .logo { font-size: 22px; font-weight: bold; color: #ffd700; }
-    .cart-btn {
-      background: #ffd700; color: #000; border: none; padding: 9px 16px;
-      border-radius: 20px; font-weight: bold; cursor: pointer;
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f3f5f8;
+      color: #111827;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
     }
-    .hero {
-      max-width: 1140px; margin: 34px auto 22px; padding: 0 16px;
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 24px;
     }
-    .hero h1 {
-      font-size: 48px; line-height: 1.12; font-weight: 800; color: #ffd700;
+    .portal-header {
+      border-bottom: 2px solid #1e293b;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
     }
-    .section { max-width: 1140px; margin: 20px auto 45px; padding: 0 16px; }
-    .section h2 { color: #ffd700; margin-bottom: 14px; font-size: 24px; }
-    .cats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
-    .cat {
-      background: #181818; color: #fff; border: 1px solid #333;
-      padding: 8px 16px; border-radius: 20px; cursor: pointer;
+    .portal-header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #0f172a;
     }
-    .cat.active, .cat:hover { background: #ffd700; color: #000; border-color: #ffd700; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+    .portal-subtitle {
+      font-size: 14px;
+      color: #475569;
     }
-    .card {
-      background: #161616; border: 1px solid #262626; border-radius: 14px; overflow: hidden;
-      display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+    .form-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 18px;
+      margin-bottom: 18px;
     }
-    .img-wrap {
-      width: 100%; height: 180px; background: #1d1d1d;
-      display: flex; align-items: center; justify-content: center; text-align: center;
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
     }
-    .img-wrap img { width: 100%; height: 180px; object-fit: cover; display: block; }
-    .img-fallback {
-      display: none; padding: 12px; color: #ffd700; font-weight: bold; font-size: 14px;
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 6px;
     }
-    .card-body { padding: 14px; }
-    .card-body h3 { font-size: 16px; margin-bottom: 6px; }
-    .price { color: #ffd700; font-weight: bold; font-size: 17px; margin-bottom: 10px; }
-    .color-tabs {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 9px 10px;
+      font-size: 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      background: #ffffff;
+      color: #111827;
     }
-    .color-tab {
-      background: #222; color: #fff; border: 1px solid #444;
-      padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;
+    .btn-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .color-tab.active, .color-tab:hover {
-      background: #ffd700; color: #000; border-color: #ffd700;
+    button {
+      padding: 9px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #1e293b;
     }
-    .add {
-      width: 100%; padding: 9px; border: none; border-radius: 8px;
-      background: #ffd700; color: #000; font-weight: bold; cursor: pointer;
+    .btn-primary {
+      background: #1e293b;
+      color: #ffffff;
     }
-    .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
-      z-index: 50; align-items: center; justify-content: center; padding: 16px;
+    .btn-secondary {
+      background: #ffffff;
+      color: #1e293b;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: #161616; border: 1px solid #333; border-radius: 16px;
-      max-width: 460px; width: 100%; overflow: hidden; padding: 16px;
+    .hint-box {
+      font-size: 13px;
+      color: #334155;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-bottom: 16px;
     }
-    .modal-box img {
-      width: 100%; height: 240px; object-fit: cover; border-radius: 10px; margin-bottom: 14px;
+    .error-msg {
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-top: 12px;
+      font-size: 14px;
+      display: none;
     }
-    .modal-top {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+    .datesheet-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 16px;
+      background: #ffffff;
     }
-    .close-btn {
-      background: #262626; color: #fff; border: none; border-radius: 8px;
-      padding: 6px 12px; cursor: pointer; font-weight: bold;
+    .datesheet-box h2 {
+      margin: 0 0 10px 0;
+      font-size: 18px;
+    }
+    .result-page {
+      display: none;
+    }
+    .result-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .sheet-title {
+      text-align: center;
+      margin: 8px 0 16px 0;
+    }
+    .sheet-title h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .sheet-title p {
+      margin: 4px 0 0 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .meta-table,
+    .marks-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+    .meta-table td {
+      border: 1px solid #64748b;
+      padding: 7px 10px;
+      width: 50%;
+    }
+    .marks-table th,
+    .marks-table td {
+      border: 1px solid #64748b;
+      padding: 7px 8px;
+      text-align: center;
+    }
+    .marks-table th:first-child,
+    .marks-table td:first-child {
+      text-align: left;
+    }
+    .marks-table thead th {
+      background: #e2e8f0;
+      font-weight: 700;
+    }
+    .summary-box {
+      border: 1px solid #64748b;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      font-size: 14px;
+    }
+    .note-box {
+      font-size: 13px;
+      color: #334155;
+      border-top: 1px dashed #94a3b8;
+      padding-top: 10px;
+      margin-bottom: 18px;
+    }
+    .portal-footer {
+      text-align: center;
+      font-size: 13px;
+      color: #475569;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 12px;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .container {
+        border: none;
+      }
+      .no-print {
+        display: none !important;
+      }
     }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="logo">ShopEase</div>
-    <button class="cart-btn" onclick="alert('Cart items: ' + cartCount)">Cart (<span id="cartCount">0</span>)</button>
-  </nav>
+  <div class="container">
+    <!-- SEARCH & DATESHEET PAGE VIEW -->
+    <div id="searchView">
+      <div class="portal-header">
+        <div>
+          <h1>Khalsa College Amritsar</h1>
+          <div class="portal-subtitle">Student Result Information &amp; Examination Datesheet</div>
+        </div>
+        <div class="portal-subtitle">Developed by <strong>Karandeep Singh Rajput</strong></div>
+      </div>
 
-  <section class="hero">
-    <h1>Shop Big, Live Better</h1>
-  </section>
+      <div class="hint-box">
+        Sample Roll No.: <strong>24110016855</strong> | Session: <strong>December, 2025</strong> | Course: <strong>B.Sc. (I.T.) Semester-I</strong>
+      </div>
 
-  <section class="section" id="products">
-    <h2>All Products (<span id="shownCount">44</span>)</h2>
-    <div class="cats">
-      <button class="cat active" onclick="filterCat('all', this)">All (44)</button>
-      <button class="cat" onclick="filterCat('cars', this)">Cars</button>
-      <button class="cat" onclick="filterCat('shoes', this)">Shoes</button>
-      <button class="cat" onclick="filterCat('watch', this)">Watches</button>
-      <button class="cat" onclick="filterCat('audio', this)">Audio</button>
-      <button class="cat" onclick="filterCat('bag', this)">Bags &amp; More</button>
-      <button class="cat" onclick="filterCat('tech', this)">Electronics</button>
+      <form id="resultForm" class="form-box">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="sessionSelect">Session</label>
+            <select id="sessionSelect">
+              <option value="December, 2025" selected>December, 2025</option>
+              <option value="May, 2026">May, 2026</option>
+              <option value="September, 2026">September, 2026</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="semesterSelect">Examination / Semester</label>
+            <select id="semesterSelect">
+              <option value="sem1" selected>B.Sc. (I.T.) Semester-I</option>
+              <option value="sem2">B.Sc. (I.T.) Semester-II</option>
+              <option value="sem3">B.Sc. (I.T.) Semester-III</option>
+              <option value="sem4">B.Sc. (I.T.) Semester-IV</option>
+              <option value="sem5">B.Sc. (I.T.) Semester-V</option>
+              <option value="sem6">B.Sc. (I.T.) Semester-VI</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="rollInput">Roll Number</label>
+            <input type="text" id="rollInput" value="24110016855" placeholder="Enter Roll Number" required />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Submit</button>
+          <button type="reset" id="resetBtn" class="btn-secondary">Reset</button>
+        </div>
+
+        <div id="errorBox" class="error-msg"></div>
+      </form>
+
+      <div class="datesheet-box">
+        <h2>Examination Datesheet &amp; Semester Status (Sem-I to Sem-VI)</h2>
+        <p id="datesheetInfo" style="margin: 0; font-size: 14px; color: #334155;"></p>
+      </div>
     </div>
-    <div class="grid" id="grid"></div>
-  </section>
 
-  <div class="modal-backdrop" id="productModal" onclick="closeModalOnBackdrop(event)">
-    <div class="modal-box" id="modalContent"></div>
+    <!-- SEPARATE RESULT PAGE VIEW (OPENS AFTER SUBMIT) -->
+    <div id="resultView" class="result-page">
+      <div class="result-topbar no-print">
+        <button type="button" id="backBtn" class="btn-secondary">&larr; Back to Search</button>
+        <button type="button" id="printBtn" class="btn-primary">Print Result</button>
+      </div>
+
+      <div class="sheet-title">
+        <h2>Khalsa College Amritsar</h2>
+        <p id="resHeading"></p>
+      </div>
+
+      <table class="meta-table">
+        <tbody>
+          <tr>
+            <td><strong>Roll No.:</strong> <span id="resRoll"></span></td>
+            <td><strong>Registration No.:</strong> <span id="resReg"></span></td>
+          </tr>
+          <tr>
+            <td><strong>Name:</strong> <span id="resName"></span></td>
+            <td><strong>Father Name:</strong> <span id="resFather"></span></td>
+          </tr>
+          <tr>
+            <td><strong>Mother Name:</strong> <span id="resMother"></span></td>
+            <td><strong>Result:</strong> <span id="resStatus"></span></td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>Result Declaration Notification No.:</strong> <span id="resNotification"></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="marks-table">
+        <thead>
+          <tr>
+            <th rowspan="2">Course Title</th>
+            <th rowspan="2">Credits</th>
+            <th rowspan="2">Grade Points</th>
+            <th rowspan="2">Credit Points</th>
+            <th rowspan="2">Grade</th>
+            <th colspan="2">Theory</th>
+            <th rowspan="2">Prac.</th>
+            <th rowspan="2">IA</th>
+            <th rowspan="2">Marks Obtained / Total Marks</th>
+            <th rowspan="2">Minimum Passing Marks</th>
+          </tr>
+          <tr>
+            <th>I</th>
+            <th>II</th>
+          </tr>
+        </thead>
+        <tbody id="subjectsBody"></tbody>
+      </table>
+
+      <div class="summary-box">
+        <div><strong>Total Credits:</strong> <span id="totalCredits"></span></div>
+        <div><strong>Total Credit Points:</strong> <span id="totalCreditPoints"></span></div>
+        <div><strong>Result Status:</strong> <span id="summaryStatus"></span></div>
+        <div><strong>CGPA:</strong> <span id="cgpaValue"></span></div>
+      </div>
+
+      <div class="note-box">
+        <strong>Note:-</strong> The result of the candidate has been declared on the basis of the performance in the examination. Though every care has been taken in publishing the result, Khalsa College Amritsar will not be responsible for any printing error.
+      </div>
+    </div>
+
+    <div class="portal-footer">
+      Khalsa College Amritsar Portal &bull; Developed by <strong>Karandeep Singh Rajput</strong>
+    </div>
   </div>
 
   <script>
-    const watchCarColors = [
-      { label: "Red", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" },
-      { label: "Blue", img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600" },
-      { label: "Black", img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600" },
-      { label: "Silver", img: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600" }
-    ];
-
-    let selectedWatchCarIdx = 0;
-    let activeModalProductId = null;
-
-    const products = [
-      { id: 1, name: "Turbo Sports Coupe", cat: "cars", price: 4299999, img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600" },
-      { id: 2, name: "Midnight Muscle GT", cat: "cars", price: 3899999, img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600" },
-      { id: 3, name: "Urban Luxury Sedan", cat: "cars", price: 3199999, img: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600" },
-      { id: 4, name: "Offroad Trail SUV", cat: "cars", price: 2999999, img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600" },
-      { id: 5, name: "Track Supercar Edition", cat: "cars", price: 5499999, img: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=600" },
-      { id: 6, name: "Electric Street Cruiser", cat: "cars", price: 2799999, img: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600" },
-
-      { id: 7, name: "Premium Sneakers", cat: "shoes", price: 1499, img: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600" },
-      { id: 8, name: "Running Shoes Pro", cat: "shoes", price: 1799, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" },
-      { id: 9, name: "Street High-Tops", cat: "shoes", price: 1899, img: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600" },
-      { id: 10, name: "White Court Sneakers", cat: "shoes", price: 1599, img: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600" },
-      { id: 11, name: "Trail Runner Shoes", cat: "shoes", price: 2099, img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600" },
-      { id: 12, name: "Classic Loafers", cat: "shoes", price: 1399, img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=600" },
-
-      { id: 13, name: "Luxury Watch", cat: "watch", price: 1299, img: watchCarColors[0].img, carSwitcher: true },
-      { id: 14, name: "Smart Watch", cat: "watch", price: 1999, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600" },
-      { id: 15, name: "Chronograph Steel Watch", cat: "watch", price: 2499, img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=600" },
-      { id: 16, name: "Minimalist Leather Watch", cat: "watch", price: 1499, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600" },
-      { id: 17, name: "Sport Fitness Band", cat: "watch", price: 1199, img: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600" },
-      { id: 18, name: "Gold Dial Dress Watch", cat: "watch", price: 2799, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600" },
-
-      { id: 19, name: "Wireless Headphones", cat: "audio", price: 999, img: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=600" },
-      { id: 20, name: "Bass Earbuds", cat: "audio", price: 799, img: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=600" },
-      { id: 21, name: "Studio Monitor Headset", cat: "audio", price: 2299, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" },
-      { id: 22, name: "Portable Bluetooth Speaker", cat: "audio", price: 1399, img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600" },
-      { id: 23, name: "ANC Wireless Pods", cat: "audio", price: 1699, img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600" },
-      { id: 24, name: "Desk Boom Speaker", cat: "audio", price: 1899, img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600" },
-
-      { id: 25, name: "Premium Backpack", cat: "bag", price: 899, img: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=600" },
-      { id: 26, name: "Stylish Sunglasses", cat: "bag", price: 599, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600" },
-      { id: 27, name: "Travel Duffel Bag", cat: "bag", price: 1299, img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600" },
-      { id: 28, name: "Laptop Messenger Bag", cat: "bag", price: 1099, img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600" },
-      { id: 29, name: "Aviator Polarized Shades", cat: "bag", price: 699, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600" },
-      { id: 30, name: "Everyday Canvas Tote", cat: "bag", price: 499, img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600" },
-
-      { id: 31, name: "Mechanical Gaming Keyboard", cat: "tech", price: 2199, img: "https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=600" },
-      { id: 32, name: "Wireless Ergonomic Mouse", cat: "tech", price: 899, img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600" },
-      { id: 33, name: "20000mAh Fast Powerbank", cat: "tech", price: 1499, img: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=600" },
-      { id: 34, name: "USB-C Multiport Hub", cat: "tech", price: 999, img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600" },
-      { id: 35, name: "LED Desk Study Lamp", cat: "tech", price: 1199, img: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600" },
-      { id: 36, name: "Action Camera 4K", cat: "tech", price: 3499, img: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600" },
-      { id: 37, name: "Compact DSLR Lens Kit", cat: "tech", price: 4999, img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=600" },
-      { id: 38, name: "Smart Desk Clock", cat: "tech", price: 749, img: "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=600" },
-
-      { id: 39, name: "V8 Grand Tourer", cat: "cars", price: 4799999, img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=600" },
-      { id: 40, name: "Apex Hybrid Roadster", cat: "cars", price: 3699999, img: "https://images.unsplash.com/photo-1542362567-891b3e244e66?w=600" },
-      { id: 41, name: "Aero Knit Trainers", cat: "shoes", price: 1949, img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=600" },
-      { id: 42, name: "Party Soundbar Pro", cat: "audio", price: 2599, img: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=600" },
-      { id: 43, name: "Urban Sling Pouch", cat: "bag", price: 649, img: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=600" },
-      { id: 44, name: "Portable SSD 1TB", cat: "tech", price: 5299, img: "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=600" }
-    ];
-
-    let currentCat = "all";
-    let cartCount = 0;
-
-    function selectWatchCarColor(event, idx) {
-      if (event) event.stopPropagation();
-      selectedWatchCarIdx = idx;
-      const watchProd = products.find(p => p.carSwitcher);
-      if (watchProd) {
-        watchProd.img = watchCarColors[idx].img;
+    const PORTAL_DATA = {
+      sem1: {
+        session: "December, 2025",
+        title: "Result for B.Sc. (I.T.) Semester-I December-2025",
+        datesheetNote: "Semester-I (December, 2025) result record loaded. Notification dated 19-03-2026.",
+        rollNo: "24110016855",
+        registrationNo: "2024.K /A.3594",
+        name: "KARANDEEP SINGH",
+        fatherName: "AMANDEEP SINGH",
+        motherName: "KULWANT KAUR",
+        resultStatus: "R(BCSE-1122)",
+        notification: "1 Dated: 19-03-2026",
+        cgpa: "5.26",
+        subjects: [
+          { course: "FUNDAMENTALS OF COMPUTERS", credits: 4, gp: 5, cp: 20, grade: "C", t1: "30", t2: "-", prac: "-", ia: "13", marks: "43", minPass: "35" },
+          { course: "INTRODUCTION TO PROGRAMMING - C", credits: 4, gp: 4, cp: 16, grade: "P", t1: "26", t2: "-", prac: "-", ia: "14", marks: "40", minPass: "35" },
+          { course: "APPLIED & DISCRETE MATHEMATICS", credits: 4, gp: 5, cp: 20, grade: "C", t1: "27", t2: "-", prac: "-", ia: "18", marks: "45", minPass: "35" },
+          { course: "COMMUNICATION SKILLS IN ENGLISH", credits: 4, gp: 0, cp: 0, grade: "F", t1: "27", t2: "-", prac: "Ab", ia: "22", marks: "-", minPass: "35" },
+          { course: "PUNJABI (COMPULSORY)", credits: 4, gp: 5, cp: 20, grade: "C", t1: "28", t2: "-", prac: "-", ia: "15", marks: "43", minPass: "35" },
+          { course: "LAB-I: PC COMPUTING", credits: 4, gp: 7, cp: 28, grade: "B+", t1: "-", t2: "-", prac: "22", ia: "12", marks: "34", minPass: "18" },
+          { course: "LAB-II: C-LANGUAGE", credits: 4, gp: 9, cp: 36, grade: "A+", t1: "-", t2: "-", prac: "31", ia: "10", marks: "41", minPass: "18" },
+          { course: "FUNDAMENTALS OF COMMERCE", credits: 2, gp: 7, cp: 14, grade: "B+", t1: "18", t2: "-", prac: "-", ia: "13", marks: "31", minPass: "18" },
+          { course: "DRUG ABUSE: PROBLEM, MANAGEMENT AND PREVENTION", credits: 1, gp: 0, cp: 0, grade: "S", t1: "11", t2: "-", prac: "-", ia: "-", marks: "S", minPass: "9" }
+        ]
+      },
+      sem2: {
+        session: "May, 2026",
+        title: "Result for B.Sc. (I.T.) Semester-II",
+        datesheetNote: "Semester-II schedule & result template ready for future updates.",
+        rollNo: "24110016855",
+        registrationNo: "2024.K /A.3594",
+        name: "KARANDEEP SINGH",
+        fatherName: "AMANDEEP SINGH",
+        motherName: "KULWANT KAUR",
+        resultStatus: "PASS",
+        notification: "Updated in Portal",
+        cgpa: "0.00",
+        subjects: [
+          { course: "OBJECT ORIENTED PROGRAMMING USING C++", credits: 4, gp: 0, cp: 0, grade: "-", t1: "-", t2: "-", prac: "-", ia: "-", marks: "-", minPass: "35" }
+        ]
+      },
+      sem3: {
+        session: "December, 2025",
+        title: "Result for B.Sc. (I.T.) Semester-III",
+        datesheetNote: "Semester-III schedule & result template ready for future updates.",
+        rollNo: "24110016855",
+        registrationNo: "2024.K /A.3594",
+        name: "KARANDEEP SINGH",
+        fatherName: "AMANDEEP SINGH",
+        motherName: "KULWANT KAUR",
+        resultStatus: "PASS",
+        notification: "Updated in Portal",
+        cgpa: "0.00",
+        subjects: [
+          { course: "DATA STRUCTURES & FILE PROCESSING", credits: 4, gp: 0, cp: 0, grade: "-", t1: "-", t2: "-", prac: "-", ia: "-", marks: "-", minPass: "35" }
+        ]
+      },
+      sem4: {
+        session: "May, 2026",
+        title: "Result for B.Sc. (I.T.) Semester-IV",
+        datesheetNote: "Semester-IV schedule & result template ready for future updates.",
+        rollNo: "24110016855",
+        registrationNo: "2024.K /A.3594",
+        name: "KARANDEEP SINGH",
+        fatherName: "AMANDEEP SINGH",
+        motherName: "KULWANT KAUR",
+        resultStatus: "PASS",
+        notification: "Updated in Portal",
+        cgpa: "0.00",
+        subjects: [
+          { course: "DATABASE MANAGEMENT SYSTEMS", credits: 4, gp: 0, cp: 0, grade: "-", t1: "-", t2: "-", prac: "-", ia: "-", marks: "-", minPass: "35" }
+        ]
+      },
+      sem5: {
+        session: "September, 2026",
+        title: "Result for B.Sc. (I.T.) Semester-V",
+        datesheetNote: "Semester-V schedule & result template ready for future updates.",
+        rollNo: "24110016855",
+        registrationNo: "2024.K /A.3594",
+        name: "KARANDEEP SINGH",
+        fatherName: "AMANDEEP SINGH",
+        motherName: "KULWANT KAUR",
+        resultStatus: "IN PROGRESS",
+        notification: "Updated in Portal",
+        cgpa: "0.00",
+        subjects: [
+          { course: "COMPUTER NETWORKS & UNIX", credits: 4, gp: 0, cp: 0, grade: "-", t1: "-", t2: "-", prac: "-", ia: "-", marks: "-", minPass: "35" }
+        ]
+      },
+      sem6: {
+        session: "May, 2027",
+        title: "Result for B.Sc. (I.T.) Semester-VI",
+        datesheetNote: "Semester-VI slot added for future examination & result updates.",
+        rollNo: "24110016855",
+        registrationNo: "2024.K /A.3594",
+        name: "KARANDEEP SINGH",
+        fatherName: "AMANDEEP SINGH",
+        motherName: "KULWANT KAUR",
+        resultStatus: "UPCOMING",
+        notification: "Pending",
+        cgpa: "0.00",
+        subjects: [
+          { course: "PROJECT WORK & WEB TECHNOLOGIES", credits: 4, gp: 0, cp: 0, grade: "-", t1: "-", t2: "-", prac: "-", ia: "-", marks: "-", minPass: "35" }
+        ]
       }
-      render();
-      if (activeModalProductId !== null) {
-        openModal(activeModalProductId);
+    };
+
+    const searchView = document.getElementById("searchView");
+    const resultView = document.getElementById("resultView");
+    const resultForm = document.getElementById("resultForm");
+    const semesterSelect = document.getElementById("semesterSelect");
+    const sessionSelect = document.getElementById("sessionSelect");
+    const rollInput = document.getElementById("rollInput");
+    const errorBox = document.getElementById("errorBox");
+    const datesheetInfo = document.getElementById("datesheetInfo");
+    const backBtn = document.getElementById("backBtn");
+    const printBtn = document.getElementById("printBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function updateDatesheetNote() {
+      const item = PORTAL_DATA[semesterSelect.value];
+      datesheetInfo.textContent = item ? item.datesheetNote : "";
+    }
+
+    semesterSelect.addEventListener("change", updateDatesheetNote);
+    updateDatesheetNote();
+
+    resultForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errorBox.style.display = "none";
+
+      const enteredRoll = rollInput.value.trim();
+      const semKey = semesterSelect.value;
+      const record = PORTAL_DATA[semKey];
+
+      if (!record || record.rollNo !== enteredRoll) {
+        errorBox.textContent = "No record found for Roll Number '" + enteredRoll + "' in selected semester. Try Roll No. 24110016855 for Semester-I.";
+        errorBox.style.display = "block";
+        return;
       }
-    }
 
-    function openModal(id) {
-      const p = products.find(item => item.id === id);
-      if (!p) return;
-      activeModalProductId = id;
+      document.getElementById("resHeading").textContent = record.title;
+      document.getElementById("resRoll").textContent = record.rollNo;
+      document.getElementById("resReg").textContent = record.registrationNo;
+      document.getElementById("resName").textContent = record.name;
+      document.getElementById("resFather").textContent = record.fatherName;
+      document.getElementById("resMother").textContent = record.motherName;
+      document.getElementById("resStatus").textContent = record.resultStatus;
+      document.getElementById("resNotification").textContent = record.notification;
 
-      const switcherHtml = p.carSwitcher
-        ? `<div class="color-tabs">${watchCarColors.map((c, idx) => `
-            <button type="button" class="color-tab ${idx === selectedWatchCarIdx ? 'active' : ''}" onclick="selectWatchCarColor(event, ${idx})">${c.label}</button>
-          `).join("")}</div>`
-        : "";
+      const tbody = document.getElementById("subjectsBody");
+      tbody.innerHTML = "";
 
-      document.getElementById("modalContent").innerHTML = `
-        <div class="modal-top">
-          <h3>${p.name}</h3>
-          <button type="button" class="close-btn" onclick="closeModal()">✕</button>
-        </div>
-        <img src="${p.img}" alt="${p.name}" />
-        <div class="price">₹${p.price}</div>
-        ${switcherHtml}
-        <button type="button" class="add" onclick="addItem(event)">Add to Cart</button>
-      `;
-      document.getElementById("productModal").classList.add("open");
-    }
+      let sumCredits = 0;
+      let sumCP = 0;
 
-    function closeModal() {
-      activeModalProductId = null;
-      document.getElementById("productModal").classList.remove("open");
-    }
+      record.subjects.forEach((sub) => {
+        sumCredits += Number(sub.credits) || 0;
+        sumCP += Number(sub.cp) || 0;
 
-    function closeModalOnBackdrop(event) {
-      if (event.target.id === "productModal") {
-        closeModal();
-      }
-    }
-
-    function render() {
-      const grid = document.getElementById("grid");
-      const list = currentCat === "all" ? products : products.filter(p => p.cat === currentCat);
-      document.getElementById("shownCount").innerText = list.length;
-
-      grid.innerHTML = list.map(p => {
-        const switcherHtml = p.carSwitcher
-          ? `<div class="color-tabs">${watchCarColors.map((c, idx) => `
-              <button type="button" class="color-tab ${idx === selectedWatchCarIdx ? 'active' : ''}" onclick="selectWatchCarColor(event, ${idx})">${c.label}</button>
-            `).join("")}</div>`
-          : "";
-
-        return `
-          <div class="card" onclick="openModal(${p.id})">
-            <div class="img-wrap">
-              <img
-                src="${p.img}"
-                alt="${p.name}"
-                loading="lazy"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-              />
-              <div class="img-fallback">${p.name}</div>
-            </div>
-            <div class="card-body">
-              <h3>${p.name}</h3>
-              <div class="price">₹${p.price}</div>
-              ${switcherHtml}
-              <button type="button" class="add" onclick="addItem(event)">Add to Cart</button>
-            </div>
-          </div>
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${sub.course}</td>
+          <td>${sub.credits}</td>
+          <td>${sub.gp}</td>
+          <td>${sub.cp}</td>
+          <td>${sub.grade}</td>
+          <td>${sub.t1}</td>
+          <td>${sub.t2}</td>
+          <td>${sub.prac}</td>
+          <td>${sub.ia}</td>
+          <td>${sub.marks}</td>
+          <td>${sub.minPass}</td>
         `;
-      }).join("");
-    }
+        tbody.appendChild(tr);
+      });
 
-    function filterCat(cat, btn) {
-      currentCat = cat;
-      document.querySelectorAll(".cat").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      render();
-    }
+      document.getElementById("totalCredits").textContent = sumCredits;
+      document.getElementById("totalCreditPoints").textContent = sumCP;
+      document.getElementById("summaryStatus").textContent = record.resultStatus;
+      document.getElementById("cgpaValue").textContent = record.cgpa;
 
-    function addItem(event) {
-      if (event) event.stopPropagation();
-      cartCount++;
-      document.getElementById("cartCount").innerText = cartCount;
-    }
+      searchView.style.display = "none";
+      resultView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-    render();
+    backBtn.addEventListener("click", function () {
+      resultView.style.display = "none";
+      searchView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    printBtn.addEventListener("click", function () {
+      window.print();
+    });
+
+    resetBtn.addEventListener("click", function () {
+      errorBox.style.display = "none";
+      setTimeout(updateDatesheetNote, 0);
+    });
   </script>
 </body>
 </html>
